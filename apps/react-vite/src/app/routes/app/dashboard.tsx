@@ -1,3 +1,4 @@
+import { React19FeaturesDemo } from '@/components/demo/react19-features';
 import { ContentLayout } from '@/components/layouts';
 import { useUser } from '@/lib/auth';
 import { ROLES } from '@/lib/authorization';
@@ -28,6 +29,10 @@ const DashboardRoute = () => {
           <li>Delete all comments</li>
         </ul>
       )}
+
+      <div className="mt-8">
+        <React19FeaturesDemo />
+      </div>
     </ContentLayout>
   );
 };

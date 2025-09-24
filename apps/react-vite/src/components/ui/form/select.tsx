@@ -1,4 +1,4 @@
-import * as React from 'react';
+import { ReactNode } from 'react';
 import { UseFormRegisterReturn } from 'react-hook-form';
 
 import { cn } from '@/utils/cn';
@@ -6,7 +6,7 @@ import { cn } from '@/utils/cn';
 import { FieldWrapper, FieldWrapperPassThroughProps } from './field-wrapper';
 
 type Option = {
-  label: React.ReactNode;
+  label: ReactNode;
   value: string | number | string[];
 };
 

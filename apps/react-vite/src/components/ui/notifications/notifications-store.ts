@@ -1,5 +1,6 @@
 import { nanoid } from 'nanoid';
 import { create } from 'zustand';
+import { devtools } from 'zustand/middleware';
 
 export type Notification = {
   id: string;
@@ -14,19 +15,35 @@ type NotificationsStore = {
   dismissNotification: (id: string) => void;
 };
 
-export const useNotifications = create<NotificationsStore>((set) => ({
-  notifications: [],
-  addNotification: (notification) =>
-    set((state) => ({
-      notifications: [
-        ...state.notifications,
-        { id: nanoid(), ...notification },
-      ],
-    })),
-  dismissNotification: (id) =>
-    set((state) => ({
-      notifications: state.notifications.filter(
-        (notification) => notification.id !== id,
-      ),
-    })),
-}));
+export const useNotifications = create<NotificationsStore>()(
+  devtools(
+    (set) => ({
+      notifications: [],
+      addNotification: (notification) =>
+        set(
+          (state) => ({
+            notifications: [
+              ...state.notifications,
+              { id: nanoid(), ...notification },
+            ],
+          }),
+          false, // false = don't log this action
+          'addNotification', // action name for devtools
+        ),
+      dismissNotification: (id) =>
+        set(
+          (state) => ({
+            notifications: state.notifications.filter(
+              (notification) => notification.id !== id,
+            ),
+          }),
+          false,
+          'dismissNotification',
+        ),
+    }),
+    {
+      name: 'notifications-store', // store name in devtools
+      enabled: import.meta.env.DEV, // only enable in dev
+    },
+  ),
+);

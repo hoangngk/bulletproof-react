@@ -27,6 +27,7 @@ module.exports = {
         node: true,
         es6: true,
       },
+      plugins: ['react-compiler'],
       extends: [
         'eslint:recommended',
         'plugin:import/errors',
@@ -43,6 +44,7 @@ module.exports = {
         'plugin:vitest/legacy-recommended',
       ],
       rules: {
+        'react-compiler/react-compiler': 'error',
         'import/no-restricted-paths': [
           'error',
           {

@@ -1,4 +1,5 @@
 import { Plus } from 'lucide-react';
+import { useTransition } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { Form, FormDrawer, Textarea } from '@/components/ui/form';
@@ -15,6 +16,8 @@ type CreateCommentProps = {
 
 export const CreateComment = ({ discussionId }: CreateCommentProps) => {
   const { addNotification } = useNotifications();
+  const [isPending, startTransition] = useTransition();
+
   const createCommentMutation = useCreateComment({
     discussionId,
     mutationConfig: {
@@ -38,11 +41,11 @@ export const CreateComment = ({ discussionId }: CreateCommentProps) => {
       title="Create Comment"
       submitButton={
         <Button
-          isLoading={createCommentMutation.isPending}
+          isLoading={createCommentMutation.isPending || isPending}
           form="create-comment"
           type="submit"
           size="sm"
-          disabled={createCommentMutation.isPending}
+          disabled={createCommentMutation.isPending || isPending}
         >
           Submit
         </Button>
@@ -51,8 +54,10 @@ export const CreateComment = ({ discussionId }: CreateCommentProps) => {
       <Form
         id="create-comment"
         onSubmit={(values) => {
-          createCommentMutation.mutate({
-            data: values,
+          startTransition(() => {
+            createCommentMutation.mutate({
+              data: values,
+            });
           });
         }}
         schema={createCommentInputSchema}
